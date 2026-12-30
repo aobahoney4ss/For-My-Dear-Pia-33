@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Pia — Carta &amp; Scrapbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --ice: #eaf1f1;
+      --sky-soft: #c9d9e6;
+      --sky-mid: #b2cddf;
+      --slate-blue: #94a9be;
+      --muted-indigo: #5f6f8f;
+      --ink: #323c4f;
+      --ink-deep: #1e2a3d;
+      --letter-navy: #1b3150;
+      --letter-underline: rgba(74, 124, 174, 0.62);
+      --card-bg: rgba(255, 255, 255, 0.97);
+      --border: rgba(148, 169, 190, 0.56);
+      --shadow: 0 22px 54px rgba(68, 82, 108, 0.16);
+      --soft-frame-shadow: 0 10px 24px rgba(36, 59, 90, 0.11);
+      --radius: 28px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 164px;
+      font-family: 'Quicksand', system-ui, sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.82;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 15% 15%, rgba(178, 205, 223, 0.55), transparent 45%),
+        radial-gradient(circle at 85% 82%, rgba(201, 217, 230, 0.6), transparent 48%),
+        linear-gradient(180deg, #ffffff 0%, var(--ice) 100%);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .bg-motion {
+      position: fixed; inset: -6%; pointer-events: none; z-index: 0;
+      background: url("imagenes/fondo.jpeg") center / cover no-repeat;
+      opacity: 0.34; filter: saturate(0.82) contrast(0.95);
+      animation: driftBg 24s ease-in-out infinite alternate;
+    }
+    .bg-shimmer {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(circle at 22% 28%, rgba(255, 255, 255, 0.78), transparent 36%),
+        radial-gradient(circle at 78% 70%, rgba(178, 205, 223, 0.48), transparent 42%);
+      animation: pulseShimmer 9s ease-in-out infinite alternate;
+    }
+    @keyframes driftBg {
+      0% { transform: translate3d(-1.5%, -1%, 0) scale(1.04); }
+      50% { transform: translate3d(1.5%, 1%, 0) scale(1.08); }
+      100% { transform: translate3d(-0.5%, 1.5%, 0) scale(1.05); }
+    }
+    @keyframes pulseShimmer { 0% { opacity: 0.55; } 100% { opacity: 0.95; } }
+
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image: radial-gradient(rgba(148, 169, 190, 0.24) 1.2px, transparent 1.2px);
+      background-size: 26px 26px;
+    }
+
+    .snow-layer { position: fixed; inset: 0; pointer-events: none; z-index: 15; overflow: hidden; }
+    .snowflake {
+      position: absolute; top: -18px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 0 8px rgba(148, 169, 190, 0.6);
+      animation: snowFall linear infinite;
+    }
+    @keyframes snowFall {
+      0% { transform: translate3d(0, -16px, 0); opacity: 0; }
+      15% { opacity: 0.85; } 85% { opacity: 0.75; }
+      100% { transform: translate3d(34px, 106vh, 0); opacity: 0; }
+    }
+
+    .sparkles { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+    .sparkle {
+      position: absolute; border-radius: 999px;
+      background: radial-gradient(circle, #ffffff 0%, rgba(178, 205, 223, 0.92) 55%, transparent 75%);
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.95);
+      animation: floatSparkle linear infinite; opacity: 0;
+    }
+    @keyframes floatSparkle {
+      0% { transform: translateY(105vh) scale(0.5); opacity: 0; }
+      18% { opacity: 0.9; } 85% { opacity: 0.7; }
+      100% { transform: translateY(-12vh) scale(1.25); opacity: 0; }
+    }
+
+    /* Preloader estilo candy-stripe azul/hielo con gatito */
+    #preloader {
+      position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 24px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(178, 205, 223, 0.45), transparent 45%),
+        rgba(246, 249, 252, 0.97);
+      backdrop-filter: blur(8px);
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+    #preloader.hide { opacity: 0; visibility: hidden; }
+    .loader-box {
+      position: relative; width: 100%; max-width: 450px; text-align: center;
+      background: var(--card-bg); border: 2px solid var(--letter-navy);
+      border-radius: var(--radius); padding: 28px 26px 26px; box-shadow: var(--shadow);
+    }
+    .loader-ribbon-top {
+      font-family: 'Courier Prime', monospace; font-size: 0.82rem; font-weight: 700;
+      color: var(--muted-indigo); letter-spacing: 0.08em; margin-bottom: 6px;
+    }
+    .loader-cat-stage {
+      position: relative; width: 100%; height: 92px; margin-bottom: 6px;
+      display: flex; align-items: flex-end; justify-content: flex-start; padding-left: 6px;
+      border-bottom: 1.5px dashed rgba(148, 169, 190, 0.55);
+    }
+    .loader-cat-stage img {
+      width: 106px; height: 86px; object-fit: contain; display: block;
+      transition: transform 0.25s ease; filter: drop-shadow(0 6px 10px rgba(27, 49, 80, 0.14));
+    }
+    .loader-bar-wrap {
+      position: relative; display: flex; align-items: center; gap: 8px; margin-top: 12px;
+    }
+    .loader-heart-side {
+      color: var(--letter-navy); font-size: 1.05rem; line-height: 1; flex-shrink: 0;
+      animation: heartPulse 1.3s ease-in-out infinite alternate;
+    }
+    @keyframes heartPulse { from { transform: scale(0.92); } to { transform: scale(1.16); } }
+    .loader-bar {
+      position: relative; flex: 1; height: 24px; border-radius: 999px;
+      background: rgba(234, 241, 241, 0.9);
+      border: 2px dotted var(--letter-navy); outline: 2px solid rgba(178, 205, 223, 0.75); outline-offset: 2px;
+      overflow: hidden; padding: 2px;
+    }
+    .loader-fill {
+      height: 100%; width: 0%; border-radius: 999px;
+      background:
+        repeating-linear-gradient(
+          -55deg,
+          var(--letter-navy) 0px,
+          var(--letter-navy) 9px,
+          var(--sky-mid) 9px,
+          var(--sky-mid) 18px
+        );
+      background-size: 36px 36px;
+      animation: stripeScroll 1.1s linear infinite;
+      transition: width 0.25s ease;
+    }
+    @keyframes stripeScroll { to { background-position: 36px 0; } }
+    .loader-pct {
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 0.78rem;
+      color: var(--letter-navy); background: rgba(255, 255, 255, 0.88);
+      padding: 0 6px; border-radius: 999px; pointer-events: none;
+    }
+    .loader-phrase {
+      font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700;
+      font-size: 1.34rem; color: var(--letter-navy); margin: 14px 0 2px; min-height: 30px;
+    }
+    .loader-sub { font-family: 'Caveat', cursive; font-size: 1.38rem; color: var(--muted-indigo); }
+
+    .luka-corner-fixed {
+      position: fixed; left: 16px; bottom: 116px; z-index: 25;
+      width: 118px; height: 118px; object-fit: contain; pointer-events: none;
+      filter: drop-shadow(0 10px 18px rgba(27, 49, 80, 0.18));
+    }
+
+    /* Banner superior */
+    .top-banner-shell {
+      position: relative; z-index: 2; width: 100%; max-width: 980px; margin-bottom: 10px;
+      border-radius: var(--radius); padding: 10px; background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid var(--border); box-shadow: var(--shadow);
+    }
+    .top-banner-shell::before, .top-banner-shell::after {
+      content: ""; position: absolute; top: -10px; width: 88px; height: 24px; border-radius: 6px;
+      background: linear-gradient(135deg, rgba(201, 217, 230, 0.92), rgba(178, 205, 223, 0.88));
+      border: 1px dashed rgba(117, 127, 153, 0.45);
+    }
+    .top-banner-shell::before { left: 26px; transform: rotate(-6deg); }
+    .top-banner-shell::after { right: 26px; transform: rotate(6deg); }
+    .banner-frame { position: relative; border-radius: 20px; overflow: hidden; border: 1.5px dashed var(--slate-blue); }
+    .banner-frame > img { width: 100%; height: 222px; object-fit: cover; display: block; }
+    .banner-caption {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(47, 55, 71, 0.14) 0%, rgba(47, 55, 71, 0.72) 100%);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 18px 176px 18px 24px; color: #ffffff;
+    }
+    .banner-caption .orn-line { font-family: 'Caveat', cursive; font-size: 1.55rem; font-weight: 700; opacity: 0.98; }
+    .banner-caption h1 {
+      font-family: 'Alex Brush', cursive; font-size: clamp(2.5rem, 5.4vw, 3.85rem);
+      color: #ffffff; line-height: 0.98; margin: 2px 0 4px;
+    }
+    .banner-caption .banner-sub { font-family: 'Caveat', cursive; font-size: 1.42rem; font-weight: 700; opacity: 0.96; }
+    .banner-luka-corner {
+      position: absolute; right: 8px; bottom: -2px;
+      width: 152px; height: 152px; object-fit: contain; pointer-events: none;
+      filter: drop-shadow(0 8px 16px rgba(15, 23, 42, 0.42));
+    }
+
+    .gif-strip {
+      display: grid; grid-template-columns: 164px 136px 164px;
+      justify-content: center; align-items: center; gap: 16px;
+      margin-top: 12px; padding: 14px 16px; border-radius: 20px;
+      background: rgba(234, 241, 241, 0.85); border: 1.5px dashed var(--slate-blue);
+    }
+    .gif-slot {
+      background: #ffffff; border-radius: 16px; padding: 6px;
+      border: 2px solid #ffffff; box-shadow: var(--soft-frame-shadow);
+      cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; text-align: center;
+    }
+    .gif-slot:hover { transform: translateY(-2px); box-shadow: 0 14px 26px rgba(36, 59, 90, 0.16); }
+    .gif-slot img { width: 100%; height: 118px; object-fit: cover; border-radius: 11px; display: block; }
+    .gif-slot span { display: inline-block; margin-top: 5px; font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 0.88rem; letter-spacing: 0.08em; color: var(--letter-navy); }
+    .gif-slot-wings { background: transparent !important; border: none !important; box-shadow: none !important; padding: 0 !important; width: 136px; }
+    .gif-slot-wings img { width: 136px; height: 104px; object-fit: contain; border: none !important; border-radius: 0 !important; background: transparent !important; }
+
+    .wave-divider { position: relative; z-index: 2; width: 100%; max-width: 980px; margin: 6px auto 16px; text-align: center; }
+    .wave-divider .kaomoji-line { font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 0.9rem; color: var(--muted-indigo); }
+    .wave-divider img { width: 100%; height: 48px; object-fit: fill; display: block; margin: 4px auto 0; opacity: 0.95; }
+
+    .page-container { position: relative; z-index: 2; width: 100%; max-width: 980px; display: flex; justify-content: center; }
+
+    /* Cerradura */
+    #lock-screen { width: 100%; max-width: 450px; padding: 14px 8px; }
+    .lock-win {
+      position: relative; background: var(--card-bg); backdrop-filter: blur(14px);
+      border: 1.5px solid var(--border); border-radius: var(--radius);
+      box-shadow: var(--shadow); overflow: visible;
+      transform: rotate(-2.6deg); transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .lock-win:hover { transform: rotate(-1.3deg); }
+    .lock-win.shake { animation: shakeCard 0.36s ease; }
+    @keyframes shakeCard {
+      0%,100% { transform: rotate(-2.6deg) translateX(0); }
+      25% { transform: rotate(-2.6deg) translateX(-8px); }
+      75% { transform: rotate(-2.6deg) translateX(8px); }
+    }
+    .lock-bar {
+      display: flex; align-items: center; justify-content: space-between; padding: 10px 18px;
+      background: linear-gradient(90deg, var(--ice), var(--sky-soft));
+      border-bottom: 1.5px dashed var(--slate-blue);
+      border-radius: var(--radius) var(--radius) 0 0;
+      font-family: 'Caveat', cursive; font-size: 1.58rem; font-weight: 700; color: var(--letter-navy);
+    }
+    .lock-mini-x {
+      width: 32px; height: 32px; border-radius: 999px; display: grid; place-items: center;
+      background: #ffffff; border: 2px solid var(--letter-navy); color: var(--letter-navy);
+      cursor: pointer; padding: 0; transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .lock-mini-x:hover { background: var(--sky-soft); transform: scale(1.06); }
+    .lock-mini-x svg { width: 15px; height: 15px; display: block; }
+
+    .lock-body { padding: 26px 24px 24px; text-align: center; position: relative; }
+    .lock-icon-badge {
+      width: 60px; height: 60px; margin: 0 auto 10px; border-radius: 999px;
+      display: grid; place-items: center; font-size: 1.55rem; color: var(--letter-navy);
+      background: linear-gradient(135deg, #ffffff, var(--sky-soft)); border: 1.5px solid var(--sky-mid);
+    }
+    .lock-bday-en {
+      font-family: 'Alex Brush', cursive; font-size: 2.8rem; line-height: 1; color: var(--letter-navy);
+      background: linear-gradient(180deg, transparent 60%, rgba(178, 205, 223, 0.58) 60%);
+      display: inline-block; padding: 0 12px; margin-bottom: 8px;
+    }
+    .lock-sweet-msg { font-family: 'Caveat', cursive; font-size: 1.52rem; font-weight: 700; color: var(--letter-navy); margin-bottom: 6px; }
+    .lock-kaomoji-face {
+      font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 1.05rem;
+      color: var(--muted-indigo); margin-bottom: 10px; letter-spacing: 0.04em;
+    }
+    .lock-sticker-br { position: absolute; bottom: -20px; right: -18px; width: 78px; height: 78px; object-fit: contain; pointer-events: none; }
+    .lock-keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 230px; margin: 12px auto 14px; }
+    .lock-key {
+      padding: 8px 0; border-radius: 14px; font-family: 'Quicksand', sans-serif; font-weight: 700;
+      font-size: 0.98rem; color: var(--letter-navy);
+      background: linear-gradient(180deg, #ffffff, var(--ice));
+      border: 1.5px dashed var(--slate-blue); box-shadow: 0 4px 12px rgba(117, 127, 153, 0.12);
+      cursor: pointer; transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .lock-key:hover { background: var(--sky-soft); transform: translateY(-1px); }
+    .lock-key-zero { grid-column: 2; }
+    .hint-link-btn {
+      border: 1.5px dashed var(--slate-blue);
+      background: linear-gradient(180deg, #ffffff, var(--ice));
+      color: var(--letter-navy);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-family: 'Caveat', cursive;
+      font-size: 1.38rem;
+      font-weight: 700;
+      line-height: 1.1;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .hint-link-btn:hover { background: var(--sky-soft); transform: translateY(-1px); }
+
+    .scrap-shell {
+      position: relative; width: 100%; background: var(--card-bg); backdrop-filter: blur(14px);
+      border: 1.5px solid var(--border); border-radius: var(--radius); padding: 34px 26px 38px; box-shadow: var(--shadow);
+    }
+    .highlight-title {
+      font-family: 'Playfair Display', serif; font-weight: 800; font-size: clamp(1.55rem, 3vw, 2.15rem);
+      color: var(--ink-deep); background: linear-gradient(180deg, transparent 62%, rgba(178, 205, 223, 0.62) 62%);
+      display: inline-block; padding: 0 8px;
+    }
+    .menu-soft-title {
+      font-family: 'Caveat', cursive; font-weight: 700; font-size: clamp(2.15rem, 4vw, 2.75rem);
+      line-height: 1.05; color: var(--ink-deep);
+      background: linear-gradient(180deg, transparent 62%, rgba(178, 205, 223, 0.62) 62%);
+      display: inline-block; padding: 0 10px;
+    }
+    .hand-accent { font-family: 'Caveat', cursive; font-size: 1.68rem; font-weight: 700; color: var(--muted-indigo); }
+    .badge-deco {
+      display: inline-flex; align-items: center; gap: 6px; font-family: 'Quicksand', sans-serif;
+      font-size: 0.85rem; font-weight: 700; color: var(--ink-deep); background: var(--ice);
+      border: 1px solid rgba(148, 169, 190, 0.45); padding: 6px 14px; border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(36, 59, 90, 0.06);
+    }
+
+    .menu-btn-ice {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 20px; border-radius: 999px;
+      border: 1.5px solid rgba(148, 169, 190, 0.65); outline: 1.5px dashed rgba(255, 255, 255, 0.9); outline-offset: -5px;
+      background: linear-gradient(135deg, #e7f0f6 0%, var(--sky-mid) 100%); color: var(--letter-navy);
+      font-family: 'Quicksand', sans-serif; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.88rem;
+      box-shadow: 0 8px 18px rgba(117, 127, 153, 0.14); transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .menu-btn-ice:hover { transform: translateY(-2px); color: var(--letter-navy); }
+    .menu-btn-ice.active {
+      background: linear-gradient(135deg, var(--slate-blue) 0%, var(--muted-indigo) 100%);
+      color: #ffffff; border-color: var(--muted-indigo);
+    }
+    .menu-deco-stack { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 16px; }
+    .menu-braille-wings { font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 0.72rem; line-height: 1.15; color: var(--muted-indigo); white-space: pre; text-align: center; }
+    .menu-sticker-row { display: flex; justify-content: center; align-items: center; gap: 12px; }
+    .menu-sticker-row img { width: 72px; height: 72px; object-fit: contain; }
+
+    .btn-ice-action {
+      background: linear-gradient(135deg, var(--sky-mid), var(--slate-blue)); color: #ffffff; border: none;
+      font-family: 'Quicksand', sans-serif; font-weight: 700; padding: 9px 18px; border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(117, 127, 153, 0.22); transition: transform 0.2s ease;
+    }
+    .btn-ice-action:hover { color: #ffffff; transform: translateY(-2px); }
+
+    .btn-pill-soft {
+      border: 1px solid rgba(148, 169, 190, 0.55); background: #ffffff; color: var(--letter-navy);
+      border-radius: 999px; font-weight: 700; padding: 6px 13px; font-size: 0.86rem;
+      box-shadow: 0 4px 12px rgba(36, 59, 90, 0.06);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn-pill-soft:hover, .btn-pill-soft.active { background: var(--ice); transform: translateY(-1px); }
+
+    #unlocked-app { display: none; width: 100%; animation: fadeInCard 0.4s ease; }
+    @keyframes fadeInCard { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .section-panel { display: none; animation: fadeInCard 0.3s ease; }
+    .section-panel.active { display: block; }
+
+    /* Carta */
+    .zine-sheet {
+      position: relative;
+      background:
+        repeating-linear-gradient(to bottom, transparent 0px, transparent 32px, rgba(148, 169, 190, 0.12) 33px),
+        linear-gradient(180deg, #ffffff 0%, #f5f9fc 100%);
+      border: 3px solid #ffffff; border-radius: 22px; padding: 24px 22px 34px;
+      box-shadow: 0 16px 36px rgba(47, 55, 71, 0.12);
+    }
+    .letter-wings-top { font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 0.92rem; color: var(--letter-navy); text-align: center; margin-bottom: 8px; letter-spacing: 0.05em; }
+    .zine-display-title { text-align: center; margin: 6px 0 14px; line-height: 0.95; }
+    .zine-display-title .big { font-family: 'Playfair Display', serif; font-weight: 800; font-size: clamp(2rem, 5vw, 3rem); color: var(--letter-navy); display: block; }
+    .zine-display-title .script { font-family: 'Alex Brush', cursive; font-size: clamp(2.1rem, 4.8vw, 2.8rem); color: var(--muted-indigo); display: block; margin-top: -4px; }
+    .letter-font { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.38rem; font-weight: 700; line-height: 1.84; color: var(--letter-navy); }
+    .mark-soft { font-style: italic; font-weight: 700; text-decoration: underline; text-decoration-color: var(--letter-underline); text-decoration-thickness: 2px; text-underline-offset: 4px; background: linear-gradient(180deg, transparent 66%, rgba(178, 205, 223, 0.38) 66%); padding: 0 3px; border-radius: 4px; }
+    .letter-reveal-item { opacity: 0; transform: translateY(16px); transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    .letter-reveal-item.revealed { opacity: 1; transform: translateY(0); }
+
+    .inter-cutout {
+      max-width: 390px; margin: 18px auto; background: #ffffff; padding: 10px 10px 14px;
+      border-radius: 18px; border: 3px solid #ffffff;
+      box-shadow: var(--soft-frame-shadow); cursor: pointer; transition: transform 0.25s ease;
+    }
+    .inter-cutout.left-tilt { transform: rotate(-2deg); }
+    .inter-cutout.right-tilt { transform: rotate(2deg); }
+    .inter-cutout:hover { transform: translateY(-3px) rotate(0deg); }
+    .inter-cutout img { width: 100%; height: 230px; object-fit: cover; border-radius: 12px; display: block; }
+    .char-caption { margin-top: 10px; text-align: center; }
+    .char-caption .char-label-blue {
+      font-family: 'Alex Brush', cursive; font-size: 2.55rem; line-height: 1;
+      color: #26659e; background: linear-gradient(180deg, transparent 56%, rgba(178, 205, 223, 0.65) 56%);
+      padding: 0 14px; border-radius: 8px; display: inline-block;
+    }
+    .letter-bunnies-row { display: flex; justify-content: center; align-items: center; margin: 14px 0 6px; }
+    .letter-bunnies-row img { width: 92px; height: 92px; object-fit: contain; }
+
+    .still-time-box {
+      position: relative; margin-top: 22px;
+      background: linear-gradient(135deg, rgba(234, 241, 241, 0.92), rgba(255, 255, 255, 0.95));
+      border-left: 3.5px solid #4a7cae; border-radius: 0 18px 18px 0; padding: 20px 22px;
+    }
+    .still-time-box.pulse-highlight { animation: stillGlow 1.15s ease; box-shadow: 0 0 0 4px rgba(178, 205, 223, 0.65); }
+    @keyframes stillGlow { 0% { transform: scale(0.985); } 50% { transform: scale(1.015); } 100% { transform: scale(1); } }
+    .still-time-title { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 700; font-size: 1.52rem; color: var(--letter-navy); margin-bottom: 12px; }
+
+    .letter-sign-row {
+      position: relative; display: flex; flex-direction: row; align-items: center; justify-content: space-between;
+      gap: 16px; margin-top: 26px; padding-top: 12px; border-top: 1px solid rgba(148, 169, 190, 0.35);
+    }
+    .letter-sign-left { flex: 1; min-width: 170px; }
+    .letter-sign-kaomoji { font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 1.05rem; color: var(--letter-navy); margin-left: 8px; }
+    .letter-pareja-sticker { width: 240px; max-width: 48%; height: 175px; object-fit: contain; flex-shrink: 0; filter: drop-shadow(0 8px 14px rgba(27, 49, 80, 0.16)); }
+    .letter-back-top-wrap { display: flex; justify-content: center; margin-top: 20px; }
+
+    /* Playlist */
+    .playlist-card {
+      position: relative; overflow: hidden;
+      background: linear-gradient(180deg, #ffffff 0%, #f7f9fb 100%);
+      border: 3px solid #ffffff; border-radius: 24px;
+      padding: 24px 22px 104px; box-shadow: var(--soft-frame-shadow);
+    }
+    .playlist-card::before {
+      content: "Day dreaming"; position: absolute; right: -12px; bottom: 34px;
+      font-family: 'Alex Brush', cursive; font-size: 4.4rem; line-height: 0.9;
+      color: rgba(27, 49, 80, 0.08); transform: rotate(-8deg); pointer-events: none; user-select: none;
+    }
+    .playlist-card::after {
+      content: "✠"; position: absolute; right: 112px; top: 14px;
+      font-family: 'Cormorant Garamond', serif; font-size: 2.6rem;
+      color: rgba(27, 49, 80, 0.14); pointer-events: none; user-select: none;
+    }
+    .playlist-top-row { position: relative; z-index: 2; display: flex; align-items: center; gap: 18px; margin-bottom: 18px; padding-right: 76px; }
+    .playlist-cover { width: 92px; height: 92px; border-radius: 10px; object-fit: cover; border: 2px solid #ffffff; box-shadow: var(--soft-frame-shadow); filter: grayscale(0.75) contrast(1.04); flex-shrink: 0; }
+    .playlist-orn-divider { display: flex; align-items: center; gap: 10px; color: var(--letter-navy); font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; }
+    .playlist-orn-divider::before, .playlist-orn-divider::after { content: ""; flex: 1; height: 1.5px; background: rgba(27, 49, 80, 0.45); }
+    .playlist-kaomoji-sub { font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 0.96rem; color: var(--letter-navy); letter-spacing: 0.02em; }
+    .playlist-embed-wrap { position: relative; z-index: 2; border-radius: 16px; overflow: hidden; border: 2px solid #ffffff; box-shadow: var(--soft-frame-shadow); background: #ffffff; }
+    .playlist-meta-bar { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding-top: 12px; border-top: 1px solid rgba(148, 169, 190, 0.35); }
+    .playlist-sticker { position: absolute; pointer-events: none; object-fit: contain; z-index: 2; filter: drop-shadow(0 8px 14px rgba(27, 49, 80, 0.14)); }
+    .playlist-sticker.len-rin { top: 10px; right: 12px; width: 96px; height: 96px; }
+    .playlist-sticker.chocola { left: 12px; bottom: 12px; width: 88px; height: 88px; }
+    .playlist-sticker.duo-me-you { right: 14px; bottom: 14px; width: 90px; height: 90px; }
+
+    /* Dedicatorias: borde blanco limpio con sombra ligera */
+    .dedi-header-card {
+      text-align: center;
+      background: linear-gradient(135deg, rgba(234, 241, 241, 0.9), rgba(255, 255, 255, 0.96));
+      border: 3px solid #ffffff; border-radius: 22px;
+      padding: 16px 18px 14px; margin-bottom: 16px; box-shadow: var(--soft-frame-shadow);
+    }
+    .dedi-orn { font-family: 'Courier Prime', monospace; font-size: 0.85rem; color: var(--muted-indigo); letter-spacing: 0.08em; margin-top: 2px; }
+    .pair-card {
+      position: relative; background: #ffffff; border: 3px solid #ffffff;
+      border-radius: 22px; overflow: hidden; height: 100%; cursor: pointer;
+      box-shadow: var(--soft-frame-shadow);
+      opacity: 0; transform: translateY(18px) scale(0.97);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+    .pair-card.card-in { animation: pairAppear 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes pairAppear { from { opacity: 0; transform: translateY(18px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .pair-card::before {
+      content: "✦"; position: absolute; top: 10px; right: 12px; z-index: 2;
+      width: 30px; height: 30px; border-radius: 999px; display: grid; place-items: center;
+      background: rgba(255, 255, 255, 0.94); color: var(--letter-navy); font-size: 0.95rem;
+      box-shadow: 0 4px 10px rgba(36, 59, 90, 0.12);
+    }
+    .pair-num {
+      position: absolute; top: 10px; left: 12px; z-index: 2;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--letter-navy); font-family: 'Courier Prime', monospace; font-size: 0.78rem; font-weight: 700;
+      padding: 2px 9px; border-radius: 999px; box-shadow: 0 4px 10px rgba(36, 59, 90, 0.12);
+    }
+    .pair-card:hover { transform: translateY(-5px) rotate(-0.6deg); box-shadow: 0 18px 34px rgba(117, 127, 153, 0.22); }
+    .pair-img-wrap { padding: 8px 8px 0; background: linear-gradient(180deg, rgba(234, 241, 241, 0.7), #ffffff); }
+    .pair-card img { width: 100%; height: 196px; object-fit: cover; display: block; border-radius: 15px; }
+    .pair-title { font-family: 'Caveat', cursive; font-size: 1.85rem; font-weight: 700; color: var(--letter-navy); line-height: 1.1; }
+    .pair-snippet {
+      font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 1.08rem;
+      line-height: 1.45; color: var(--muted-indigo);
+      display: -webkit-box; line-clamp: 2; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .fav-btn { border: 1px solid rgba(148, 169, 190, 0.5); background: #fff; color: var(--letter-navy); border-radius: 999px; padding: 3px 10px; font-size: 0.8rem; font-weight: 700; cursor: pointer; box-shadow: 0 3px 10px rgba(36, 59, 90, 0.06); }
+    .fav-btn.saved { background: var(--sky-soft); }
+    .scrap-sign { font-family: 'Alex Brush', cursive; font-size: 2.7rem; color: var(--letter-navy); line-height: 1.05; }
+
+    /* Poemas y frases: banner con frase abajo en japonés + cursiva legible */
+    .poems-banner {
+      position: relative; border-radius: 20px; overflow: hidden;
+      border: 3px solid #ffffff;
+      background: linear-gradient(135deg, #dcebf7 0%, #c4dcf0 52%, #e9f2f8 100%);
+      box-shadow: var(--soft-frame-shadow); margin-bottom: 10px;
+    }
+    .poems-banner img { width: 100%; height: 122px; object-fit: cover; display: block; filter: saturate(1.02) contrast(1.04); }
+    .poems-banner-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(18, 39, 68, 0.08) 45%, rgba(18, 39, 68, 0.72) 100%);
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 10px 18px; color: #ffffff;
+    }
+    .poems-banner-jp {
+      font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 700;
+      font-size: clamp(1.18rem, 2.2vw, 1.52rem); line-height: 1.15; letter-spacing: 0.04em;
+      text-shadow: 0 2px 8px rgba(10, 24, 46, 0.45);
+    }
+
+    .poems-carousel-shell {
+      position: relative;
+      background:
+        radial-gradient(rgba(148, 169, 190, 0.2) 1.2px, transparent 1.2px),
+        linear-gradient(180deg, #f7fbfe 0%, #eaf2f8 100%);
+      background-size: 22px 22px, 100% 100%;
+      border: 3px solid #ffffff;
+      border-radius: 22px;
+      padding: 10px 10px 12px;
+      box-shadow: var(--soft-frame-shadow);
+    }
+    .poems-controls-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      margin-bottom: 8px; padding: 0 4px;
+    }
+    .poems-track {
+      display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+      scroll-behavior: smooth; padding: 4px 2px 10px;
+      scrollbar-width: thin; scrollbar-color: var(--slate-blue) transparent;
+    }
+    .poems-track::-webkit-scrollbar { height: 7px; }
+    .poems-track::-webkit-scrollbar-thumb { background: var(--slate-blue); border-radius: 999px; }
+
+    .poem-slide {
+      flex: 0 0 100%;
+      scroll-snap-align: center;
+      position: relative;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(246, 250, 254, 0.92) 100%),
+        url("imagenes/2 sin título_20261229130333_2.png") center / cover no-repeat;
+      border: 3px solid #ffffff;
+      border-radius: 22px;
+      padding: 20px 22px 18px;
+      box-shadow: var(--soft-frame-shadow);
+      opacity: 0;
+      transform: translateX(24px);
+      animation: poemSlideIn 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes poemSlideIn { to { opacity: 1; transform: translateX(0); } }
+    .poem-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px;
+      padding: 2px 0 8px; margin-bottom: 10px;
+      border-bottom: 1px solid rgba(148, 169, 190, 0.35);
+    }
+    .poem-title {
+      font-family: 'Alex Brush', cursive; font-weight: 400; font-size: 2.05rem;
+      color: var(--letter-navy); line-height: 1.08; margin: 0;
+    }
+    .poem-author {
+      font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 700;
+      font-size: 1.06rem; color: var(--muted-indigo);
+    }
+    .poem-sheet-lines {
+      background: repeating-linear-gradient(to bottom, transparent 0px, transparent 34px, rgba(74, 124, 174, 0.14) 35px);
+      border-radius: 14px;
+      padding: 6px 10px 6px;
+    }
+    .poem-body {
+      font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 700;
+      font-size: 1.46rem; line-height: 1.72; color: var(--letter-navy); white-space: pre-line;
+      max-height: 295px; overflow-y: auto; padding-right: 4px;
+    }
+    .poem-footer {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(148, 169, 190, 0.35);
+    }
+    .for-my-dear-script {
+      font-family: 'Alex Brush', cursive; font-size: 1.85rem; line-height: 1;
+      color: #2c5d8f;
+    }
+    .poem-dots { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .poem-dot {
+      width: 10px; height: 10px; border-radius: 999px; border: 1.5px solid var(--slate-blue);
+      background: #ffffff; cursor: pointer; padding: 0; transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .poem-dot.active { width: 24px; background: var(--letter-navy); border-color: var(--letter-navy); }
+
+    /* Galería: borde blanco limpio con sombra ligera, sin caritas ni punteados */
+    .gallery-stage {
+      background: radial-gradient(rgba(148, 169, 190, 0.22) 1.5px, transparent 1.5px), linear-gradient(180deg, #ffffff 0%, var(--ice) 100%);
+      background-size: 22px 22px, 100% 100%; border: 3px solid #ffffff; border-radius: 26px; padding: 22px 18px 26px;
+      box-shadow: var(--soft-frame-shadow);
+    }
+    .slideshow-box { position: relative; background: #ffffff; border: 3px solid #ffffff; border-radius: 22px; padding: 14px; margin-bottom: 22px; box-shadow: var(--soft-frame-shadow); }
+    .slideshow-stage { position: relative; display: flex; justify-content: center; align-items: center; border-radius: 16px; overflow: hidden; background: transparent; cursor: pointer; }
+    .slideshow-stage img { width: auto; max-width: 100%; max-height: 360px; height: auto; object-fit: contain; border-radius: 14px; border: 2px solid #ffffff; box-shadow: var(--soft-frame-shadow); display: block; }
+    .slide-ribbon { position: absolute; top: 10px; left: 10px; background: rgba(255, 255, 255, 0.94); color: var(--letter-navy); padding: 3px 12px; border-radius: 999px; font-family: 'Caveat', cursive; font-size: 1.25rem; font-weight: 700; box-shadow: 0 4px 12px rgba(36, 59, 90, 0.1); }
+    .collage-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+    .collage-frame {
+      position: relative; background: #ffffff; padding: 12px 12px 14px;
+      border: 3px solid #ffffff; border-radius: 20px;
+      box-shadow: var(--soft-frame-shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .collage-frame:hover { transform: translateY(-3px); box-shadow: 0 16px 30px rgba(36, 59, 90, 0.15); }
+    .collage-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; cursor: pointer; display: block; }
+    .collage-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; }
+    .note-list { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; max-height: 110px; overflow-y: auto; }
+    .note-pill { font-family: 'Caveat', cursive; font-size: 1.18rem; font-weight: 700; color: var(--letter-navy); background: var(--ice); border-radius: 10px; padding: 2px 9px; }
+
+    /* Mini reproductor */
+    @keyframes vinylSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .mini-player-dock {
+      position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+      z-index: 30; width: calc(100% - 20px); max-width: 880px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 15px 22px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(14px);
+      border: 3px solid #ffffff; box-shadow: 0 16px 38px rgba(47, 55, 71, 0.22);
+    }
+    .mini-player-dock.hidden { display: none; }
+    .mini-player-media { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .mini-vinyl-gif {
+      width: 58px; height: 58px; border-radius: 999px; object-fit: cover;
+      border: 2px solid var(--letter-navy);
+      animation: vinylSpin 5.5s linear infinite; animation-play-state: paused;
+    }
+    .mini-player-dock.is-playing .mini-vinyl-gif { animation-play-state: running; }
+    .mini-bunny-gif { width: 50px; height: 50px; object-fit: contain; }
+    .mini-notes-gif { height: 36px; width: auto; max-width: 98px; object-fit: contain; opacity: 0.95; }
+    .mini-track-meta { min-width: 0; }
+    .mini-track-title { font-weight: 800; color: var(--letter-navy); font-size: 1.15rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mini-track-sub { font-family: 'Caveat', cursive; font-size: 1.48rem; font-weight: 700; color: var(--muted-indigo); line-height: 1.05; }
+    #miniToggleBtn { width: 48px; height: 48px; border-radius: 999px; font-size: 1.2rem; display: grid; place-items: center; }
+
+    @media (max-width: 576px) {
+      .gif-strip { grid-template-columns: 1fr; justify-items: center; }
+      .gif-slot { width: 100%; max-width: 210px; }
+      .gif-slot-wings { width: 124px; }
+      .lock-win { transform: rotate(-1.2deg); }
+      .mini-player-dock { border-radius: 24px; flex-wrap: wrap; padding: 13px 16px; }
+      .mini-track-title { font-size: 1.03rem; white-space: normal; }
+      .luka-corner-fixed { width: 88px; height: 88px; bottom: 132px; left: 10px; }
+      .banner-caption { padding: 14px 116px 14px 16px; }
+      .banner-luka-corner { width: 108px; height: 108px; right: 4px; bottom: -2px; }
+      .playlist-card { padding-bottom: 92px; }
+      .playlist-top-row { padding-right: 0; }
+      .playlist-sticker.len-rin { width: 70px; height: 70px; }
+      .playlist-sticker.chocola, .playlist-sticker.duo-me-you { width: 68px; height: 68px; }
+      .letter-sign-row { flex-direction: column; align-items: flex-start; }
+      .letter-pareja-sticker { width: 100%; max-width: 280px; height: 155px; align-self: center; }
+      .poem-slide { padding: 16px 14px 14px; }
+    }
+
+    .modal-frame-deco { position: relative; display: inline-block; width: fit-content; max-width: 100%; padding: 6px; border-radius: 20px; background: #ffffff; box-shadow: var(--soft-frame-shadow); }
+    .modal-frame-deco img { display: block; width: auto; height: auto; max-width: 100%; max-height: 72vh; object-fit: contain; border-radius: 15px; }
+    .click-burst { position: fixed; pointer-events: none; z-index: 9999; font-size: 1.25rem; color: var(--letter-navy); animation: burstUp 0.75s ease-out forwards; }
+    @keyframes burstUp { 0% { opacity: 1; transform: translate(-50%, -50%) scale(0.6); } 100% { opacity: 0; transform: translate(-50%, -140%) scale(1.45); } }
+  </style>
+</head>
+<body>
+  <div class="bg-motion" aria-hidden="true"></div>
+  <div class="bg-shimmer" aria-hidden="true"></div>
+  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+  <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+
+  <img class="luka-corner-fixed" src="imagenes/sticker-luka.gif" alt="" aria-hidden="true" />
+
+  <div id="preloader" aria-live="polite">
+    <div class="loader-box">
+      <div class="loader-ribbon-top">˚ʚ♡ɞ˚ LOADING...... ₍^. .^₎⟆</div>
+      <div class="loader-cat-stage">
+        <img id="loaderCatImg" src="imagenes/sticker-pixelcat.gif.gif" alt="Gatito cargando" />
+      </div>
+      <div class="loader-bar-wrap">
+        <span class="loader-heart-side" aria-hidden="true">♡</span>
+        <div class="loader-bar">
+          <div class="loader-fill" id="loader-fill"></div>
+          <span class="loader-pct" id="loader-pct">0%</span>
+        </div>
+        <span class="loader-heart-side" aria-hidden="true">♡</span>
+      </div>
+      <div class="loader-phrase" id="loader-phrase">Loading my love for you...</div>
+      <div class="loader-sub">*. ᥫ᭡ mein Stern • Pia ϑρ°*</div>
+    </div>
+  </div>
+
+  <header class="top-banner-shell" id="top-banner">
+    <div class="banner-frame">
+      <img src="imagenes/banner.gif" alt="Banner animado para Pia" />
+      <div class="banner-caption">
+        <div class="orn-line">꒰ა ♡ ໒꒱ dear pia, (˶ᵔ ᵕ ᵔ˶)</div>
+        <h1>welcome to your little universe ♡</h1>
+        <div class="banner-sub">୨୧ forever saved in my heart ⋆｡˚</div>
+        <img class="banner-luka-corner" src="imagenes/luka2.gif" alt="" aria-hidden="true" />
+      </div>
+    </div>
+
+    <div class="gif-strip" aria-label="GIFs">
+      <div class="gif-slot" data-gif="imagenes/liam.gif" data-title="ME ♡">
+        <img src="imagenes/liam.gif" alt="ME" />
+        <span>ME</span>
+      </div>
+      <div class="gif-slot gif-slot-wings" data-gif="imagenes/alas.gif" data-title="Alas ♡">
+        <img src="imagenes/alas.gif" alt="Alas" />
+      </div>
+      <div class="gif-slot" data-gif="imagenes/pia.gif" data-title="AND YOU :3">
+        <img src="imagenes/pia.gif" alt="AND YOU :3" />
+        <span>AND YOU :3</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wave-divider" aria-hidden="true">
+    <div class="kaomoji-line">₊˚ ⊹ ♡ ( ˘ ³˘)♥ ⊹ ˚₊ &nbsp;·&nbsp; ₍^. .^₎⟆ &nbsp;·&nbsp; ˚ʚ♡ɞ˚</div>
+    <img src="imagenes/border-olas.gif" alt="" />
+  </div>
+
+  <div class="page-container">
+    <main id="lock-screen">
+      <div class="lock-win" id="lock-card">
+        <div class="lock-bar">
+          <span><i class="bi bi-lock-fill"></i> Para ti, Pia, que mereces todos mi esfuerzoss :33</span>
+          <button type="button" class="lock-mini-x" id="clear-x" title="Limpiar" aria-label="Limpiar">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+        <div class="lock-body">
+          <div class="lock-icon-badge" id="lock-badge"><i class="bi bi-lock-fill"></i></div>
+          <div class="lock-bday-en">Happy Birthday</div>
+          <div class="lock-sweet-msg">solo tienes que poner el mejor día de mi vida ˚ʚ♡ɞ˚</div>
+          <div class="lock-kaomoji-face">𐔌(“> w Θ')𐔌</div>
+
+          <form id="lock-form" class="d-flex gap-2 mb-2">
+            <input id="pass-input" type="text" class="form-control rounded-pill text-center fs-5 fw-semibold" style="border-color:var(--border);color:var(--letter-navy);" placeholder="DD/MM/AAAA" autocomplete="off" required />
+            <button type="submit" class="btn btn-ice-action px-4">Abrir</button>
+          </form>
+
+          <div class="lock-keypad" id="lock-keypad" aria-label="Teclado">
+            <button type="button" class="lock-key" data-k="1">1</button>
+            <button type="button" class="lock-key" data-k="2">2</button>
+            <button type="button" class="lock-key" data-k="3">3</button>
+            <button type="button" class="lock-key" data-k="4">4</button>
+            <button type="button" class="lock-key" data-k="5">5</button>
+            <button type="button" class="lock-key" data-k="6">6</button>
+            <button type="button" class="lock-key" data-k="7">7</button>
+            <button type="button" class="lock-key" data-k="8">8</button>
+            <button type="button" class="lock-key" data-k="9">9</button>
+            <button type="button" class="lock-key lock-key-zero" data-k="0">0</button>
+            <button type="button" class="lock-key" data-k="/">/</button>
+            <button type="button" class="lock-key" data-k="DEL" aria-label="Borrar"><i class="bi bi-backspace"></i></button>
+          </div>
+
+          <div class="d-flex justify-content-center align-items-center">
+            <button id="hint-btn" class="hint-link-btn" type="button">
+              haz click aquí si necesitas una pista ♡
+            </button>
+          </div>
+
+          <div id="lock-msg" class="mt-2 hand-accent" style="color:var(--letter-navy);" role="alert"></div>
+          <img class="lock-sticker-br" src="imagenes/sticker-pixelcat.gif.gif" alt="" aria-hidden="true" />
+        </div>
+      </div>
+    </main>
+
+    <section id="unlocked-app" aria-label="Secciones para Pia">
+      <div class="scrap-shell">
+        <div class="row g-4 align-items-start">
+          <div class="col-12 col-md-4">
+            <div class="text-center text-md-start mb-3">
+              <span class="badge-deco mb-2">๑₊ 2/11/201X</span>
+              <div class="menu-soft-title d-block mb-1">Menu</div>
+              <div class="hand-accent">*. ᥫ᭡ あなたは私の、美しくて愛らしい女の子だよ！！！ ϑρ°*</div>
+            </div>
+            <div class="d-flex flex-column gap-2" role="tablist" aria-label="Secciones">
+              <button type="button" class="btn menu-btn-ice active" data-section="sec-carta">
+                <span>Carta</span><i class="bi bi-envelope-heart-fill"></i>
+              </button>
+              <button type="button" class="btn menu-btn-ice" data-section="sec-musica">
+                <span>Playlist</span><i class="bi bi-music-note-beamed"></i>
+              </button>
+              <button type="button" class="btn menu-btn-ice" data-section="sec-dedicatorias">
+                <span>Dedicatorias</span><i class="bi bi-stars"></i>
+              </button>
+              <button type="button" class="btn menu-btn-ice" data-section="sec-poemas">
+                <span>Poemas y frases</span><i class="bi bi-flower1"></i>
+              </button>
+              <button type="button" class="btn menu-btn-ice" data-section="sec-galeria">
+                <span>Our gallery</span><i class="bi bi-heart-fill"></i>
+              </button>
+              <button type="button" class="btn menu-btn-ice" id="lock-again-btn">
+                <span>Bloquear</span><i class="bi bi-door-open-fill"></i>
+              </button>
+            </div>
+            <div class="menu-deco-stack" aria-hidden="true">
+              <div class="menu-sticker-row">
+                <img src="imagenes/sticker-chiikawa.gif" alt="" />
+              </div>
+              <div class="menu-braille-wings">  ✧.·
+   ⠛⠛⠄            ⠛⠛
+  ⠛ ⠛⠄          ⠛ ⠛
+⠛⠛ ⠛⠛⠄      ⠛⠛ ⠛⠛
+⠛⠛ ⠛⠛ ⠛    ⠛⠛ ⠛⠛ ⠛
+ ⠛⠛ ⠛⠛      ⠛⠛ ⠛⠛
+   ⠛⠛           ⠛⠛</div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-8">
+            <div id="sec-carta" class="section-panel active">
+              <div class="zine-sheet">
+                <div class="letter-wings-top">˚ʚ♡ɞ˚ &nbsp; ✧･ﾟ: *✧･ﾟ:* &nbsp; ˚ʚ♡ɞ˚</div>
+                <div class="zine-display-title">
+                  <span class="big">FELICES QUINCE</span>
+                  <span class="script">My Dear Pia ♡</span>
+                </div>
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                  <button type="button" class="btn btn-sm btn-ice-action" id="reveal-all-btn">
+                    <i class="bi bi-book-open me-1"></i> toca aquí para leerlo todo !
+                  </button>
+                  <div class="d-flex gap-2 flex-wrap">
+                    <button type="button" class="btn btn-sm btn-pill-soft" id="mood-toggle-btn">
+                      <i class="bi bi-magic me-1"></i> Cierre
+                    </button>
+                    <button type="button" class="btn btn-sm btn-pill-soft back-to-top-btn">
+                      <i class="bi bi-arrow-up me-1"></i> Volver al inicio
+                    </button>
+                  </div>
+                </div>
+
+                <div class="letter-font">
+                  <p class="letter-reveal-item revealed mb-3">
+                    ˚ʚ♡ɞ˚ Se que llegué tardísimo y perdón por no haberte felicitado a tiempo, pero no quería quedarme sin decirte lo <span class="mark-soft">feliz que me hace que existas</span> y que seas una persona tan linda conmigo aun que a veces sienta que no me lo merezco.
+                  </p>
+                  <div class="inter-cutout left-tilt letter-reveal-item revealed lightbox-trigger" data-title="ME">
+                    <img src="imagenes/pia1.jpeg" alt="ME" />
+                    <div class="char-caption">
+                      <span class="char-label-blue">ME</span>
+                    </div>
+                  </div>
+                  <p class="letter-reveal-item mb-3">
+                    ✧･ﾟ: * Gracias por existir Pia, de verdad que tu presencia aun que sea a través de una pantalla me a echo reír y sentirme bien tantas veces que no sabría ni contarlas, y espero que sepas <span class="mark-soft">lo mucho que significan</span> para mi todas esas veces.
+                  </p>
+                  <p class="letter-reveal-item mb-3">
+                    Espero que te guste mi regalito, es una página donde voy a estar subiendo dedicatorias de los personajes en los que nos veo reflejados a los dos, una playlist y algunas frases que se que son cursis HEHE pero me gustan muchísimo y cada vez que las leo <span class="mark-soft">solo he pensado en dedicártelas a ti</span>.
+                  </p>
+                  <div class="inter-cutout right-tilt letter-reveal-item lightbox-trigger" data-title="AND YOU ( ˘ ³˘)♥">
+                    <img src="imagenes/yo2.jpeg" alt="AND YOU" />
+                    <div class="char-caption">
+                      <span class="char-label-blue">AND YOU ( ˘ ³˘)♥</span>
+                    </div>
+                  </div>
+                  <div class="letter-bunnies-row letter-reveal-item" aria-hidden="true">
+                    <img src="imagenes/two-bunnies.gif" alt="" />
+                  </div>
+                  <p class="letter-reveal-item mb-3">
+                    Espero que hayas tenido un cumpleaños precioso y que tus quince estén llenos de cosas bonitas, de momentos que quieras recordar y de gente que te quiera muchísimo, porque <span class="mark-soft">te mereces todo eso y más</span>. Te amo Pia, feliz cumpleaños atrasado ♡
+                  </p>
+                  <div class="still-time-box letter-reveal-item" id="closing-note">
+                    <div class="still-time-title">There's still time — Aún hay tiempo ♡</div>
+                    <p class="mb-2">Piaa, aun que ya no confíes en mi como antes o ya no quieras pasar tanto tiempo conmigo yo te voy a seguir queriendo igual y voy a seguir <span class="mark-soft">esperando tu perdón</span> sin apurarte a nada</p>
+                    <p class="mb-2">Si ya no me hablas como antes o solo me hablas cuando quieras está bien de verdad, no quiero que sientas ninguna obligación de hablarme</p>
+                    <p class="mb-0">Porque aun hay tiempo y así como tu esperaste por mi cuando me alejé yo estoy dispuesto a <span class="mark-soft">esperar el doble por ti</span>, el tiempo que necesites ♡</p>
+                  </div>
+                </div>
+
+                <div class="letter-sign-row">
+                  <div class="letter-sign-left">
+                    <div class="scrap-sign">Liam <span class="letter-sign-kaomoji">૮( ꒡ ᵕ ꒡ )𐃸</span></div>
+                    <span class="badge-deco mt-1">*. ᥫ᭡ mein Stern ϑρ°*</span>
+                  </div>
+                  <img class="letter-pareja-sticker" src="imagenes/sticker-pareja.gif" alt="" aria-hidden="true" />
+                </div>
+
+                <div class="letter-back-top-wrap">
+                  <button type="button" class="btn btn-sm btn-ice-action back-to-top-btn">
+                    <i class="bi bi-arrow-up-circle me-1"></i> Volver al inicio
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div id="sec-musica" class="section-panel">
+              <div class="text-center mb-3">
+                <div class="highlight-title">Playlist para Pia</div>
+                <div class="hand-accent">♪ Cowboys and Angels suena de fondo • playlist aquí</div>
+              </div>
+              <div class="playlist-card">
+                <img class="playlist-sticker len-rin" src="imagenes/len-rin.gif" alt="" aria-hidden="true" />
+                <img class="playlist-sticker chocola" src="imagenes/sticker-chocola.gif" alt="" aria-hidden="true" />
+                <img class="playlist-sticker duo-me-you" src="imagenes/duo-me-you.gif" alt="" aria-hidden="true" />
+
+                <div class="playlist-top-row">
+                  <img id="playlistCover" class="playlist-cover" src="imagenes/gallery1.png" alt="Portada" />
+                  <div class="flex-grow-1 min-w-0">
+                    <div class="playlist-orn-divider"><span>୨୧</span></div>
+                    <div class="playlist-kaomoji-sub">︵‿...♡ + ୨୧ US &lt;33 + ･｡⋈</div>
+                    <div class="mt-1" style="font-size:0.9rem;color:var(--muted-indigo);" id="playlistTitle">
+                      Estás escuchando: Cowboys and Angels (Karaoke)
+                    </div>
+                  </div>
+                </div>
+
+                <div class="playlist-embed-wrap">
+                  <iframe
+                    id="spotifyEmbed"
+                    src="https://open.spotify.com/embed/playlist/7CwR1BbOlMLN8vUpMwfg3j?utm_source=generator&theme=0"
+                    width="100%" height="352" frameBorder="0" allowfullscreen=""
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                    loading="lazy">
+                  </iframe>
+                </div>
+
+                <div class="playlist-meta-bar mt-3">
+                  <div class="d-flex flex-wrap align-items-center gap-2">
+                    <span class="badge-deco" id="playlistMood">๑₊ background melody</span>
+                    <span style="color:var(--muted-indigo);font-size:0.9rem;" id="playlistStatus">Listo</span>
+                  </div>
+                  <div class="d-flex align-items-center gap-2">
+                    <button type="button" class="btn btn-sm btn-pill-soft" id="music-toggle">
+                      <i class="bi bi-play-fill"></i> Fondo
+                    </button>
+                    <a
+                      href="https://open.spotify.com/playlist/7CwR1BbOlMLN8vUpMwfg3j?si=yfixOJcLTN68hc6iRBBfvw"
+                      target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ice-action">
+                      Abrir en Spotify <i class="bi bi-box-arrow-up-right ms-1"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="sec-dedicatorias" class="section-panel">
+              <div class="dedi-header-card">
+                <div class="highlight-title">Nuestras dedicatorias</div>
+                <div class="hand-accent" id="favCountLabel">Favoritas: 0 ♡</div>
+                <div class="dedi-orn">˚ʚ♡ɞ˚ toca cada tarjeta para leer la dedicatoria completa ˚ʚ♡ɞ˚</div>
+              </div>
+              <div class="d-flex flex-wrap gap-2 justify-content-center mb-3" id="filter-row">
+                <button class="btn-pill-soft filter-btn active" data-filter="all" type="button">Todas</button>
+                <button class="btn-pill-soft filter-btn" data-filter="favs" type="button">♡ Favoritas</button>
+                <button class="btn-pill-soft filter-btn" data-filter="need" type="button">Need</button>
+                <button class="btn-pill-soft filter-btn" data-filter="admiration" type="button">Admiration</button>
+                <button class="btn-pill-soft filter-btn" data-filter="devotion" type="button">Devotion</button>
+                <button class="btn-pill-soft filter-btn" data-filter="eternity" type="button">Eternity</button>
+                <button class="btn-pill-soft filter-btn" data-filter="redemption" type="button">Redemption</button>
+                <button class="btn-pill-soft filter-btn" data-filter="light" type="button">Light</button>
+                <button class="btn-pill-soft filter-btn" data-filter="nostalgia" type="button">Nostalgia</button>
+                <button class="btn-pill-soft filter-btn" data-filter="wavelength" type="button">Wavelength</button>
+                <button class="btn-pill-soft filter-btn" data-filter="sanctuary" type="button">Sanctuary</button>
+                <button class="btn-pill-soft filter-btn" data-filter="fear" type="button">Fear</button>
+                <button class="btn-pill-soft filter-btn" data-filter="steadfastness" type="button">Steadfastness</button>
+              </div>
+              <div class="row g-3" id="pairs-grid"></div>
+            </div>
+
+            <div id="sec-poemas" class="section-panel">
+              <div class="text-center mb-2">
+                <div class="highlight-title">Poemas y frases</div>
+                <div class="hand-accent">❀ tinta antigua, rosas azules y todo lo que siento</div>
+              </div>
+
+              <div class="poems-banner">
+                <img id="blueRosesBannerImg" src="imagenes/rosas-azules.gif" alt="Rosas azules para Pia" />
+                <div class="poems-banner-overlay">
+                  <div class="poems-banner-jp">青い薔薇は永遠に…</div>
+                </div>
+              </div>
+
+              <div class="d-flex flex-wrap gap-2 justify-content-center mb-2" id="poem-filter-row">
+                <button class="btn-pill-soft poem-filter-btn active" data-poem-filter="all" type="button">Todos</button>
+                <button class="btn-pill-soft poem-filter-btn" data-poem-filter="poema" type="button">Poemas</button>
+                <button class="btn-pill-soft poem-filter-btn" data-poem-filter="frase" type="button">Frases</button>
+              </div>
+
+              <div class="poems-carousel-shell">
+                <div class="poems-controls-bar">
+                  <span class="badge-deco" id="poemCounterBadge">1 / 11</span>
+                  <div class="d-flex gap-2">
+                    <button type="button" class="btn-pill-soft" id="prevPoemBtn" aria-label="Anterior">
+                      <i class="bi bi-chevron-left"></i> Anterior
+                    </button>
+                    <button type="button" class="btn btn-sm btn-ice-action" id="nextPoemBtn" aria-label="Siguiente">
+                      Siguiente <i class="bi bi-chevron-right"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="poems-track" id="poems-track" tabindex="0" aria-label="Carrusel horizontal de poemas y frases"></div>
+                <div class="poem-dots" id="poemDots" aria-label="Indicadores de poemas"></div>
+              </div>
+            </div>
+
+            <div id="sec-galeria" class="section-panel">
+              <div class="text-center mb-3">
+                <div class="highlight-title">Our gallery ♡</div>
+                <div class="hand-accent">˚ʚ♡ɞ˚ likes &amp; notitas en cada foto</div>
+              </div>
+              <div class="gallery-stage">
+                <div class="slideshow-box">
+                  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                    <span class="badge-deco" id="slideCounter">1 / 5</span>
+                    <div class="d-flex gap-2 flex-wrap">
+                      <button type="button" class="btn-pill-soft" id="prevSlideBtn"><i class="bi bi-chevron-left"></i></button>
+                      <button type="button" class="btn btn-sm btn-ice-action" id="toggleSlideBtn"><i class="bi bi-pause-fill"></i> Pausar</button>
+                      <button type="button" class="btn-pill-soft" id="nextSlideBtn"><i class="bi bi-chevron-right"></i></button>
+                    </div>
+                  </div>
+                  <div class="slideshow-stage" id="slideshowStage">
+                    <img id="slideImg" src="imagenes/gallery1.png" alt="Gallery 1" />
+                    <div class="slide-ribbon" id="slideCaption">♡ #1</div>
+                  </div>
+                </div>
+
+                <div class="collage-grid" id="collageGrid"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="mini-player-dock hidden" id="miniPlayerDock" aria-label="Reproductor continuo">
+    <div class="mini-player-media">
+      <img class="mini-vinyl-gif" src="imagenes/disco.gif" alt="Disco de vinilo" />
+      <img class="mini-bunny-gif" src="imagenes/bunny-cute.gif" alt="" aria-hidden="true" />
+    </div>
+    <div class="mini-track-meta flex-grow-1">
+      <div class="d-flex align-items-center gap-2">
+        <div class="mini-track-title" id="miniTitle">Estás escuchando: Cowboys and Angels — Karaoke</div>
+        <img class="mini-notes-gif d-none d-sm-inline-block" src="imagenes/notes.gif" alt="" aria-hidden="true" />
+      </div>
+      <div class="mini-track-sub" id="miniSub">๑₊ background melody</div>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <button type="button" class="btn btn-sm btn-ice-action" id="miniToggleBtn" title="Reproducir/Pausar"><i class="bi bi-play-fill"></i></button>
+    </div>
+  </div>
+
+  <audio id="bg-audio" preload="auto" loop></audio>
+
+  <div class="modal fade" id="photoModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg w-auto" style="max-width:92vw;">
+      <div class="modal-content rounded-4 border-0" style="background:var(--card-bg);">
+        <div class="modal-header border-0 pb-1">
+          <h5 class="modal-title hand-accent fs-2 text-dark m-0" id="modalTitle"></h5>
+          <button type="button" class="btn-close ms-3" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body text-center pt-1">
+          <div class="modal-frame-deco"><img id="modalImg" src="" alt="" /></div>
+          <div id="modalQuote" class="text-start px-2 mt-3 letter-font" style="max-height:28vh;overflow-y:auto;display:none;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const PASSWORDS = ["17/01/2026", "17012026", "17-01-2026"];
+    const FAV_KEY = "pia_fav_pairs";
+    const AUDIO_STATE_KEY = "pia_audio_state";
+    const GALLERY_META_KEY = "pia_gallery_likes_notes_v1";
+    const LOAD_PHRASES = [
+      "Loading my love for you...",
+      "Loading my love for you... ˚ʚ♡ɞ˚",
+      "Almost ready for Pia..."
+    ];
+
+    const BG_TRACK = {
+      title: "Cowboys and Angels — Karaoke",
+      mood: "๑₊ background melody",
+      src: "musica/fondo.mp3",
+      cover: "imagenes/gallery1.png"
+    };
+
+    const GALLERY_ART = [
+      { src: "imagenes/gallery1.png" },
+      { src: "imagenes/gallery2.png" },
+      { src: "imagenes/gallery3.png" },
+      { src: "imagenes/gallery4.png" },
+      { src: "imagenes/gallery5.png" }
+    ];
+
+    const PAIRS = [
+      { title: "Nagireo", tag: "need", badge: "Need", img: "imagenes/nagireo.jpeg", quote: "Somos como Nagi y Reo porque así como Reo te considero mi gran tesoro y así como Nagi para mí jamás vas a ser un fastidio, y por más que nos alejemos por X o Y razón siempre buscaré la forma de volver contigo porque te necesito como Nagi necesita a Reo." },
+      { title: "Kaisagi", tag: "admiration", badge: "Admiration", img: "imagenes/kaisagi2.jpeg", quote: "Pia, meine Liebe, te dedico el Kaisagi. Porque al igual que ellos podemos chocar, tener mil diferencias o que nuestras personalidades parezcan mundos opuestos que a veces chocan de frente (aunque la verdad a diferencia de Isagi yo siempre te soportaría). En lo más profundo de mi corazón lo que siento por ti es una admiración absoluta. Quiero evolucionar y volverme más fuerte, pero a diferencia de ellos no lo hago por egoísmo ni por orgullo, sino porque quiero ser mi mejor versión por ti y para ti. Eres mi maldita superstar." },
+      { title: "Hualian (Xie Lian & Hua Cheng)", tag: "devotion", badge: "Devotion", img: "imagenes/hualian.jpeg", quote: "Eres el Xie Lian de mi Hua Cheng, porque al igual que Hua Cheng yo esperaría más de 800 años por ti, me pelearía con cualquiera que llegara a humillarte o hacerte daño, y al igual que Xie Lian no me importaría que todos hablaran mal de ti e intentaran convencerme de que eres mala persona porque yo siempre seguiría a mi corazón lleno de cariño por ti." },
+      { title: "Wangxian", tag: "eternity", badge: "Eternity", img: "imagenes/wangxian.jpeg", quote: "Pia, somos el Wangxian. Porque al igual que Wei Ying siempre le sería fiel a lo que siento por ti sin importar lo difícil que fuera descifrar tu silencio o tu forma de ser, guiándome siempre por la certeza de mi corazón. Y al igual que Lan Zhan sería capaz de ponerme en contra del mundo entero y desafiar cualquier regla o frontera con tal de defender tu nombre y mantenerme firme a tu lado. Incluso si tuvieran que pasar trece años o toda una vida entera guardándote en mi memoria, mi alma jamás dejaría de esperarte y te reconocería sin dudar en cualquier lugar y bajo cualquier forma, porque lo que siento por ti trasciende el tiempo." },
+      { title: "Bingqiu", tag: "redemption", badge: "Redemption", img: "imagenes/bingqiu.jpeg", quote: "Pia, somos el Bingqiu. Porque soy como Shen Yuan: no importa cuánto intente ocultar lo que siento detrás de excusas o aparentar indiferencia, en el fondo daría mi vida entera por protegerte y reescribir cualquier destino con tal de verte a salvo y feliz. Y al igual que Luo Binghe ni el abismo más oscuro ni el paso del tiempo podrían arrancar tu nombre de mi pecho, porque mi alma siempre encontrará el camino de regreso hacia la única persona que me tendió la mano cuando nadie más lo hizo. Eres mi hogar, mi redención y la única historia en la que siempre elegiría quedarme." },
+      { title: "Boy Meets Maria (Arima & Taiga)", tag: "light", badge: "Light", img: "imagenes/boy-meets-maria.jpeg", quote: "Pia, amo tanto Boy Meets Maria, siempre lo he hecho, pero este año lo amo más que nunca porque entiendo perfectamente cómo se sintió Arima al conocer a Taiga. Al igual que él nunca pensé que necesitaba a nadie y sentía que mi propia compañía era más que suficiente, pero haberte conocido me hizo darme cuenta de cuánto necesitaba a mi persona especial. Eres mi Taiga, mi héroe, esa persona que me entiende, y que ilumina y alegra mi mundo entero con su sola enviarme un mensaje o hablarme, exactamente como Taiga lo hizo con Arima." },
+      { title: "Zono & Deto (Fukutsu no Zono)", tag: "nostalgia", badge: "Nostalgia", img: "imagenes/zono-deto.jpg", quote: "Pia, somos como Zono y Deto de Fukutsu no Zono. Quería ponerlos porque este manga significa muchísimo para mí y cada vez que lo releo me invade una nostalgia enorme de inicios de este año, cuando te lo recomendé y te encantó tanto como a mí. Somos como ellos porque, aunque al principio Zono era hostil y distante, Deto nunca se alejó y se fue acercando más y más hasta poder comprender a Zono, y todo empezó por la razón más tonta y absurda. Eso me recuerda a nosotros y a cómo algo tan simple como un mensaje en broma terminó formando nuestra amistad, regalándome el mejor año de mi vida solo porque tú estuviste en gran parte de él." },
+      { title: "Sherliam", tag: "wavelength", badge: "Wavelength", img: "imagenes/sherliam.jpg", quote: "Te dedico el Sherliam. Porque al igual que Sherlock y William nuestra conexión y química es de esas que ocurren una vez en la vida cuando dos mentes encajan a la perfección y se entienden al instante. Al igual que ellos no importa cuánto intente alejarme o encerrarme en mí mismo cuando tengo un mal día, tú siempre logras hacerme sentir entendido y me comprendes cuando ni yo mismo logro hacerlo. Eres mi persona favorita y alguien a quien admiro tanto por no dejarme cargar con todo yo solo." },
+      { title: "Woohee", tag: "sanctuary", badge: "Sanctuary", img: "imagenes/woohee.jpg", quote: "Pia, este es el ship que literalmente somos nosotros y que jamás en mi vida pienso dedicarle a nadie que no seas tú: el Woohee. Somos literalmente ellos porque al igual que Baekhee y Yang Ilwoo no importa qué tan pesados sean los días ni cuántas tormentas cargue cada uno en silencio, nuestra sola presencia basta para abrazar y consolar la soledad del otro incluso a través de una pantalla. Lo confirmo con el corazón en la mano cada vez que siento que el mundo entero se me derrumba encima con los problemas de la escuela y un simple mensaje tuyo logra sacarme y distraerme, al final termino dándome cuenta de que no era tan grande como pensaba. Eres mi Yang Ilwoo porque llegaste como mi mayor refugio justo cuando me estaba ahogando en mis propios problemas, y te juro que lo valoro con toda mi alma, porque ni todas las palabras ni todo lo que escriba jamás van a alcanzar para demostrarte lo profundamente que te quiero y lo indispensable que eres para mí." },
+      { title: "Skyrrus", tag: "fear", badge: "Fear (Unforgettable)", img: "imagenes/skyrrus.jpeg", quote: "Pia, somos el Skyrrus. Porque así como Cirrus tengo un miedo real de que un día te vayas aunque sea por mi propia culpa y termines olvidándome, cuando yo sé perfectamente que jamás lograría hacerlo. Nunca te superaría y me quedaría atrapado pensándote siempre." },
+      { title: "Yuwon & Gu Dohun", tag: "steadfastness", badge: "Steadfastness", img: "imagenes/yuwon-dohun.jpeg", quote: "Pia, somos como Yuwon y Gu Dohun. Porque así como ellos nuestra conexión se volvió ese punto fijo que no cambia sin importar cuánto tiempo pase ni cuánto se transforme el mundo alrededor. Entiendo perfectamente lo que es que para Dohun solo existiera Yuwon y para Yuwon solo existiera Dohun, porque cuando hablo contigo todo el ruido de afuera desaparece y mi mundo entero se reduce a ti. Al igual que Dohun yo también desearía poder tomar toda tu infelicidad y hacerla mía, cargar con tus traumas, tus miedos y tus peores días con tal de que tu mente y tu corazón vivan en paz (aunque al final sea al revés y seas tú quien me consuele), porque aunque pasen los años mi única constante siempre va a ser querer verte feliz." }
+    ];
+
+    const POEMS_AND_QUOTES = [
+      { title: "Si mi fe tuviera un rostro", author: "Autor desconocido", kind: "poema", body: "No creo en dioses,\nno adoro imágenes.\n\nPero creo en ti.\nY si mi fe tuviera un rostro,\nsería el tuyo." },
+      { title: "Decir «te amo» no es suficiente", author: "Autor desconocido", kind: "poema", body: "Decir «te amo» no es suficiente.\nSi contigo soy capaz de dejarme el aliento\ncon tal de expresar mi sentimiento.\n\nPor ti me quedaría sin voz,\nsólo para defenderte,\npues sé que tienes la razón.\n\nPara ti un abrazo no basta,\npues en tus hombros cargas a mi alma,\nasí como en tus manos tienes a mi corazón.\n\nDecir que te mereces todo se queda corto,\npues como mínimo, te mereces el mundo.\n\nTu risa es como música para mis oídos\ny tu existencia la causa de mis suspiros.\n\nTu voz es la que cura mi dolor,\nla que me deja dormir sin preocupación.\n\nContigo no hay silencios incómodos,\ncontigo no tengo peleas innecesarias,\ncontigo no me siento falsa." },
+      { title: "Te quiero", author: "Autor desconocido", kind: "poema", body: "Te quiero,\ncon todo lo bueno\ny todo lo que nos hace humanos,\ncuando somos siluetas\ny cuando necesitas espacio.\n\nTe quiero con tu caos,\ncon tus errores,\ncon tu pasado,\ncon tus dones.\n\nTe quiero cuando me abrazas,\ncuando explotas,\ncuando sueñas,\ncuando me cantas.\n\nTe quiero hoy\ny te querré mañana." },
+      { title: "El poema más bonito del mundo", author: "Torca", kind: "poema", body: "Dije alguna vez que quería escribir\nel poema más bonito del mundo.\n\nMentí.\n\nEl poema más bonito del mundo ya existe,\ny eres tú." },
+      { title: "Entre tantas rosas blancas", author: "Waldris", kind: "poema", body: "Entre tantas rosas blancas en el jardín,\nte elijo a ti como la roja, única sin fin.\nTu pasión encendida como el fuego,\nen medio de la calma, eres mi sosiego.\n\nDestacando entre pétalos de pureza,\neres la llama que aviva mi fortaleza.\nEn tu esencia encuentro mi camino,\njuntos, como la roja, brillamos divinos." },
+      { title: "Tan tierna, tan impaciente", author: "Atribuido a Pablo Neruda", kind: "frase", body: "Tan tierna, tan impaciente, tan valiente,\ntan dramática, delicada o atrevida,\ny a veces tan loca...\n\nMira que mereces que te quieran en cada una de tus facetas, porque perfecta quizás no eres, pero única siempre serás." },
+      { title: "Me perdí en su mirada", author: "Atribuido a Mario Benedetti", kind: "frase", body: "Me perdí en su mirada, es que el color de sus ojos me encantaba, no eran ni azules, ni eran verdes. Eran color café, café que quita el sueño, café que producen desvelos." },
+      { title: "La distancia no es un problema", author: "Atribuido a Gabriel García Márquez", kind: "frase", body: "La distancia no es un problema.\nEl problema somos los humanos, que no sabemos amar sin tocar, sin ver o sin escuchar.\n\nY el amor se siente con el corazón, no solo con el cuerpo." },
+      { title: "Si no eres el amor de mi vida", author: "Atribuido a William Shakespeare", kind: "frase", body: "Si no eres el amor de mi vida,\ndiré que me equivoqué de vida,\npero no de amor." },
+      { title: "Dime todas las cosas terribles", author: "Atribuido a Edgar Allan Poe", kind: "frase", body: "Dime todas las cosas terribles que has hecho\ny déjame amarte de todos modos." },
+      { title: "Te quiero así como eres", author: "Atribuido a Mario Benedetti", kind: "frase", body: "Te quiero así como eres.\nCon todo lo bueno que no ves,\ncon todo lo malo que dices tener." }
+    ];
+
+    /* Nieve y destellos */
+    const snowLayer = document.getElementById("snowLayer");
+    for (let i = 0; i < 34; i++) {
+      const flake = document.createElement("span");
+      flake.className = "snowflake";
+      const sz = 3 + Math.random() * 5;
+      flake.style.width = `${sz}px`; flake.style.height = `${sz}px`;
+      flake.style.left = `${Math.random() * 100}%`;
+      flake.style.animationDuration = `${7 + Math.random() * 8}s`;
+      flake.style.animationDelay = `${Math.random() * 8}s`;
+      snowLayer.appendChild(flake);
+    }
+
+    const sparklesEl = document.getElementById("sparkles");
+    for (let i = 0; i < 18; i++) {
+      const s = document.createElement("span");
+      s.className = "sparkle";
+      const size = 6 + Math.random() * 8;
+      s.style.width = `${size}px`; s.style.height = `${size}px`;
+      s.style.left = `${Math.random() * 100}%`;
+      s.style.animationDuration = `${8 + Math.random() * 9}s`;
+      s.style.animationDelay = `${Math.random() * 7}s`;
+      sparklesEl.appendChild(s);
+    }
+
+    /* Preloader */
+    const preloader = document.getElementById("preloader");
+    const loaderFill = document.getElementById("loader-fill");
+    const loaderPct = document.getElementById("loader-pct");
+    const loaderPhrase = document.getElementById("loader-phrase");
+    const loaderCatImg = document.getElementById("loaderCatImg");
+    let progress = 0, phraseIdx = 0;
+    const loadTimer = setInterval(() => {
+      progress = Math.min(100, progress + 16);
+      loaderFill.style.width = `${progress}%`;
+      if (loaderPct) loaderPct.textContent = `${progress}%`;
+      loaderCatImg.style.transform = `translateX(${progress * 2.3}px)`;
+      if (progress >= 38 && phraseIdx === 0) { phraseIdx = 1; loaderPhrase.textContent = LOAD_PHRASES[1]; }
+      else if (progress >= 72 && phraseIdx === 1) { phraseIdx = 2; loaderPhrase.textContent = LOAD_PHRASES[2]; }
+      if (progress >= 100) { clearInterval(loadTimer); setTimeout(() => preloader.classList.add("hide"), 280); }
+    }, 150);
+
+    /* Audio de fondo (sin auto-encendido al navegar para evitar choques con Spotify) */
+    const bgAudio = document.getElementById("bg-audio");
+    const playlistStatus = document.getElementById("playlistStatus");
+    const musicToggle = document.getElementById("music-toggle");
+    const miniTitle = document.getElementById("miniTitle");
+    const miniSub = document.getElementById("miniSub");
+    const miniToggleBtn = document.getElementById("miniToggleBtn");
+    const miniPlayerDock = document.getElementById("miniPlayerDock");
+
+    bgAudio.src = BG_TRACK.src;
+    bgAudio.loop = true;
+    try {
+      const st = JSON.parse(localStorage.getItem(AUDIO_STATE_KEY) || "{}");
+      if (typeof st.volume === "number") bgAudio.volume = st.volume;
+    } catch {}
+
+    function updatePlayIcons() {
+      const playing = !bgAudio.paused;
+      miniPlayerDock.classList.toggle("is-playing", playing);
+      musicToggle.innerHTML = playing ? `<i class="bi bi-pause-fill"></i> Fondo` : `<i class="bi bi-play-fill"></i> Fondo`;
+      miniToggleBtn.innerHTML = playing ? `<i class="bi bi-pause-fill"></i>` : `<i class="bi bi-play-fill"></i>`;
+      playlistStatus.textContent = playing ? "Sonando de fondo ๑₊" : "Fondo pausado";
+      miniTitle.textContent = `Estás escuchando: ${BG_TRACK.title}`;
+      miniSub.textContent = BG_TRACK.mood;
+    }
+
+    async function startBgAudio() {
+      try { await bgAudio.play(); }
+      catch { playlistStatus.textContent = "Toca Fondo para activar el audio"; }
+      updatePlayIcons();
+    }
+
+    async function toggleBgAudio() {
+      if (bgAudio.paused) await startBgAudio();
+      else { bgAudio.pause(); updatePlayIcons(); }
+    }
+
+    musicToggle.addEventListener("click", toggleBgAudio);
+    miniToggleBtn.addEventListener("click", toggleBgAudio);
+    bgAudio.addEventListener("play", updatePlayIcons);
+    bgAudio.addEventListener("pause", updatePlayIcons);
+    updatePlayIcons();
+
+    /* Cerradura */
+    const lockScreen = document.getElementById("lock-screen");
+    const lockForm = document.getElementById("lock-form");
+    const lockCard = document.getElementById("lock-card");
+    const passInput = document.getElementById("pass-input");
+    const lockMsg = document.getElementById("lock-msg");
+    const lockBadge = document.getElementById("lock-badge");
+    const unlockedApp = document.getElementById("unlocked-app");
+
+    document.getElementById("lock-keypad").addEventListener("click", (e) => {
+      const btn = e.target.closest(".lock-key");
+      if (!btn) return;
+      const k = btn.dataset.k;
+      passInput.value = k === "DEL" ? passInput.value.slice(0, -1) : passInput.value + k;
+      passInput.focus();
+    });
+    document.getElementById("clear-x").addEventListener("click", () => { passInput.value = ""; lockMsg.textContent = ""; });
+
+    lockForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const clean = passInput.value.trim().replace(/\s+/g, "");
+      if (PASSWORDS.includes(clean)) {
+        lockBadge.innerHTML = '<i class="bi bi-unlock-fill"></i>';
+        lockCard.style.opacity = "0";
+        setTimeout(() => {
+          lockScreen.style.display = "none";
+          unlockedApp.style.display = "block";
+          miniPlayerDock.classList.remove("hidden");
+          startBgAudio();
+        }, 260);
+      } else {
+        lockMsg.textContent = "17/01/2026 ♡";
+        lockCard.classList.remove("shake"); void lockCard.offsetWidth; lockCard.classList.add("shake");
+      }
+    });
+    document.getElementById("hint-btn").addEventListener("click", () => { lockMsg.textContent = "17/01/2026 ♡"; });
+
+    /* Navegación */
+    document.querySelectorAll(".menu-btn-ice[data-section]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".menu-btn-ice[data-section]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const targetId = btn.dataset.section;
+        document.querySelectorAll(".section-panel").forEach((panel) => panel.classList.toggle("active", panel.id === targetId));
+        if (targetId === "sec-musica") {
+          bgAudio.pause();
+          updatePlayIcons();
+        } else if (targetId === "sec-dedicatorias") {
+          renderPairs(currentFilter, true);
+        } else if (targetId === "sec-poemas") {
+          renderPoemsCarousel(currentPoemFilter, 0);
+        }
+      });
+    });
+
+    /* Volver al inicio en la carta */
+    document.querySelectorAll(".back-to-top-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        spawnBurst(e.clientX, e.clientY, "♡");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    /* Lectura de carta */
+    const revealItems = Array.from(document.querySelectorAll(".letter-reveal-item"));
+    const revealAllBtn = document.getElementById("reveal-all-btn");
+    let allRevealed = false;
+    revealAllBtn.addEventListener("click", () => {
+      allRevealed = !allRevealed;
+      if (allRevealed) {
+        revealItems.forEach((el, i) => setTimeout(() => el.classList.add("revealed"), i * 130));
+        revealAllBtn.innerHTML = `<i class="bi bi-eye-slash me-1"></i> ocultar lectura`;
+      } else {
+        revealItems.forEach((el, i) => { if (i < 2) el.classList.add("revealed"); else el.classList.remove("revealed"); });
+        revealAllBtn.innerHTML = `<i class="bi bi-book-open me-1"></i> toca aquí para leerlo todo !`;
+      }
+    });
+
+    const closingNote = document.getElementById("closing-note");
+    document.getElementById("mood-toggle-btn").addEventListener("click", (e) => {
+      closingNote.classList.add("revealed");
+      closingNote.scrollIntoView({ behavior: "smooth", block: "center" });
+      closingNote.classList.remove("pulse-highlight"); void closingNote.offsetWidth; closingNote.classList.add("pulse-highlight");
+      spawnBurst(e.clientX, e.clientY, "♡");
+    });
+
+    function spawnBurst(x, y, glyph = "✦") {
+      if (!x || !y) return;
+      const el = document.createElement("span");
+      el.className = "click-burst"; el.textContent = glyph; el.style.left = `${x}px`; el.style.top = `${y}px`;
+      document.body.appendChild(el); setTimeout(() => el.remove(), 760);
+    }
+
+    const photoModal = new bootstrap.Modal(document.getElementById("photoModal"));
+    function openLightbox(title, imgSrc, quoteText = "") {
+      document.getElementById("modalTitle").textContent = title;
+      const modalImg = document.getElementById("modalImg");
+      modalImg.src = imgSrc; modalImg.alt = title;
+      const modalQuote = document.getElementById("modalQuote");
+      const cleanQuote = (quoteText || "").trim();
+      modalQuote.textContent = cleanQuote; modalQuote.style.display = cleanQuote ? "block" : "none";
+      photoModal.show();
+    }
+
+    document.querySelectorAll(".lightbox-trigger").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        const img = el.querySelector("img"); if (!img) return;
+        spawnBurst(e.clientX, e.clientY, "✧");
+        openLightbox(el.dataset.title || "Recuerdo", img.getAttribute("src"), "");
+      });
+    });
+
+    document.querySelectorAll(".gif-slot").forEach((slot) => {
+      slot.addEventListener("click", (e) => {
+        const img = slot.querySelector("img");
+        spawnBurst(e.clientX, e.clientY, "♡");
+        openLightbox(slot.dataset.title, img.getAttribute("src"), "");
+      });
+    });
+
+    /* Dedicatorias */
+    let favs = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+    const favCountLabel = document.getElementById("favCountLabel");
+    function updateFavLabel() { favCountLabel.textContent = `Favoritas: ${favs.length} ♡`; }
+    updateFavLabel();
+
+    const pairsGrid = document.getElementById("pairs-grid");
+    let currentFilter = "all";
+    function renderPairs(filter = "all", animateStagger = true) {
+      currentFilter = filter;
+      const list = filter === "all" ? PAIRS : filter === "favs" ? PAIRS.filter((p) => favs.includes(p.title)) : PAIRS.filter((p) => p.tag === filter);
+      if (!list.length) {
+        pairsGrid.innerHTML = `<div class="col-12 text-center py-4 hand-accent">Sin favoritas guardadas aún ♡</div>`;
+        return;
+      }
+      pairsGrid.innerHTML = list.map((p, idx) => {
+        const isFav = favs.includes(p.title);
+        const num = String(PAIRS.indexOf(p) + 1).padStart(2, "0");
+        const delayStyle = animateStagger ? `animation-delay:${idx * 110}ms;` : "opacity:1;transform:none;";
+        const animClass = animateStagger ? "card-in" : "";
+        return `
+          <div class="col-12 col-sm-6">
+            <article class="pair-card ${animClass}" style="${delayStyle}" data-title="${encodeURIComponent(p.title)}">
+              <span class="pair-num">#${num}</span>
+              <div class="pair-img-wrap">
+                <img src="${p.img}" alt="${p.title}" loading="lazy" />
+              </div>
+              <div class="p-3">
+                <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                  <span class="badge-deco">๑₊ ${p.badge}</span>
+                  <button type="button" class="fav-btn ${isFav ? "saved" : ""}" data-fav="${encodeURIComponent(p.title)}">${isFav ? "♥" : "♡"}</button>
+                </div>
+                <div class="pair-title">${p.title}</div>
+                <p class="mb-0 pair-snippet">${p.quote}</p>
+              </div>
+            </article>
+          </div>
+        `;
+      }).join("");
+
+      pairsGrid.querySelectorAll(".fav-btn").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const title = decodeURIComponent(btn.dataset.fav);
+          favs = favs.includes(title) ? favs.filter((t) => t !== title) : [...favs, title];
+          localStorage.setItem(FAV_KEY, JSON.stringify(favs));
+          updateFavLabel(); renderPairs(currentFilter, false);
+        });
+      });
+
+      pairsGrid.querySelectorAll(".pair-card").forEach((card) => {
+        card.addEventListener("click", (e) => {
+          const item = PAIRS.find((p) => p.title === decodeURIComponent(card.dataset.title));
+          if (!item) return;
+          spawnBurst(e.clientX, e.clientY, "✦");
+          openLightbox(`*. ᥫ᭡ ${item.title} — ${item.badge} ϑρ°*`, item.img, item.quote);
+        });
+      });
+    }
+    renderPairs("all", false);
+
+    document.getElementById("filter-row").addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn"); if (!btn) return;
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderPairs(btn.dataset.filter, true);
+    });
+
+    /* Poemas y frases en carrusel con hoja/carta */
+    const blueRosesImg = document.getElementById("blueRosesBannerImg");
+    if (blueRosesImg) {
+      blueRosesImg.addEventListener("error", () => {
+        const svg = encodeURIComponent(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300">
+            <defs>
+              <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#cfe3f5"/>
+                <stop offset="55%" stop-color="#9cc2e6"/>
+                <stop offset="100%" stop-color="#e8f2fa"/>
+              </linearGradient>
+            </defs>
+            <rect width="1200" height="300" fill="url(#bg)"/>
+            <g fill="none" stroke="#2c5d8f" stroke-width="2.5" opacity="0.55">
+              <circle cx="980" cy="150" r="95"/><circle cx="980" cy="150" r="64"/><circle cx="980" cy="150" r="34"/>
+            </g>
+          </svg>
+        `);
+        blueRosesImg.src = `data:image/svg+xml;charset=utf-8,${svg}`;
+      }, { once: true });
+    }
+
+    const poemsTrackEl = document.getElementById("poems-track");
+    const poemDotsEl = document.getElementById("poemDots");
+    const poemCounterBadge = document.getElementById("poemCounterBadge");
+    let currentPoemFilter = "all";
+    let currentPoemIndex = 0;
+
+    function getFilteredPoems() {
+      return currentPoemFilter === "all"
+        ? POEMS_AND_QUOTES
+        : POEMS_AND_QUOTES.filter((item) => item.kind === currentPoemFilter);
+    }
+
+    function updatePoemDots(total) {
+      poemCounterBadge.textContent = `${currentPoemIndex + 1} / ${total}`;
+      poemDotsEl.innerHTML = Array.from({ length: total }, (_, i) =>
+        `<button type="button" class="poem-dot ${i === currentPoemIndex ? "active" : ""}" data-dot="${i}" aria-label="Ir al ${i + 1}"></button>`
+      ).join("");
+      poemDotsEl.querySelectorAll(".poem-dot").forEach((dot) => {
+        dot.addEventListener("click", () => goToPoem(Number(dot.dataset.dot)));
+      });
+    }
+
+    function goToPoem(index) {
+      const items = getFilteredPoems();
+      if (!items.length) return;
+      currentPoemIndex = (index + items.length) % items.length;
+      const slide = poemsTrackEl.children[currentPoemIndex];
+      if (slide) {
+        slide.style.animation = "none";
+        void slide.offsetWidth;
+        slide.style.animation = "poemSlideIn 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards";
+        poemsTrackEl.scrollTo({ left: slide.offsetLeft - poemsTrackEl.offsetLeft, behavior: "smooth" });
+      }
+      updatePoemDots(items.length);
+    }
+
+    function renderPoemsCarousel(filter = "all", resetIndex = true) {
+      if (!poemsTrackEl) return;
+      currentPoemFilter = filter;
+      const items = getFilteredPoems();
+      if (resetIndex || currentPoemIndex >= items.length) currentPoemIndex = 0;
+
+      poemsTrackEl.innerHTML = items.map((item, idx) => `
+        <article class="poem-slide" style="animation-delay:${Math.min(idx, 4) * 65}ms;">
+          <div class="poem-header">
+            <div>
+              <h3 class="poem-title">${item.title}</h3>
+              <div class="poem-author">${item.author}</div>
+            </div>
+            <span class="badge-deco">${item.kind === "poema" ? "❀ Poema" : "✦ Frase"}</span>
+          </div>
+          <div class="poem-sheet-lines">
+            <div class="poem-body">${item.body}</div>
+          </div>
+          <div class="poem-footer">
+            <span class="for-my-dear-script">For my Dear</span>
+            <button type="button" class="btn-pill-soft copy-poem-btn" data-poem-idx="${POEMS_AND_QUOTES.indexOf(item)}">
+              <i class="bi bi-clipboard-heart me-1"></i> Copiar
+            </button>
+          </div>
+        </article>
+      `).join("");
+
+      poemsTrackEl.scrollTo({ left: 0, behavior: "auto" });
+      updatePoemDots(items.length);
+
+      poemsTrackEl.querySelectorAll(".copy-poem-btn").forEach((btn) => {
+        btn.addEventListener("click", async (e) => {
+          const item = POEMS_AND_QUOTES[Number(btn.dataset.poemIdx)];
+          if (!item) return;
+          const text = `${item.title} — ${item.author}\n\n${item.body}`;
+          try { await navigator.clipboard.writeText(text); } catch {}
+          spawnBurst(e.clientX, e.clientY, "❀");
+          const prev = btn.innerHTML;
+          btn.innerHTML = `<i class="bi bi-check2 me-1"></i> Copiado`;
+          setTimeout(() => { btn.innerHTML = prev; }, 1400);
+        });
+      });
+    }
+    renderPoemsCarousel("all", true);
+
+    document.getElementById("prevPoemBtn")?.addEventListener("click", () => goToPoem(currentPoemIndex - 1));
+    document.getElementById("nextPoemBtn")?.addEventListener("click", () => goToPoem(currentPoemIndex + 1));
+
+    poemsTrackEl?.addEventListener("scroll", () => {
+      const items = getFilteredPoems();
+      if (!items.length) return;
+      const width = poemsTrackEl.clientWidth || 1;
+      const idx = Math.min(items.length - 1, Math.max(0, Math.round(poemsTrackEl.scrollLeft / width)));
+      if (idx !== currentPoemIndex) {
+        currentPoemIndex = idx;
+        updatePoemDots(items.length);
+      }
+    }, { passive: true });
+
+    document.getElementById("poem-filter-row")?.addEventListener("click", (e) => {
+      const btn = e.target.closest(".poem-filter-btn"); if (!btn) return;
+      document.querySelectorAll(".poem-filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderPoemsCarousel(btn.dataset.poemFilter, true);
+    });
+
+    /* Galería */
+    let galleryMeta = JSON.parse(localStorage.getItem(GALLERY_META_KEY) || "{}");
+    function saveGalleryMeta() { localStorage.setItem(GALLERY_META_KEY, JSON.stringify(galleryMeta)); }
+
+    const collageGrid = document.getElementById("collageGrid");
+    function renderCollage() {
+      collageGrid.innerHTML = GALLERY_ART.map((item, i) => {
+        const key = item.src;
+        const entry = galleryMeta[key] || { liked: false, notes: [] };
+        return `
+          <div class="collage-frame">
+            <img class="collage-photo" src="${item.src}" alt="Gallery ${i + 1}" data-num="${i + 1}" loading="lazy" />
+            <div class="collage-actions">
+              <button type="button" class="fav-btn ${entry.liked ? "saved" : ""}" data-like="${key}">${entry.liked ? "♥ Liked" : "♡ Like"}</button>
+              <span class="badge-deco">#${i + 1}</span>
+            </div>
+            <div class="d-flex gap-1 mt-2">
+              <input type="text" class="form-control form-control-sm rounded-pill note-input" data-note-input="${key}" placeholder="Escribe una notita..." />
+              <button type="button" class="btn-pill-soft add-note-btn" data-add-note="${key}">+</button>
+            </div>
+            <div class="note-list">
+              ${(entry.notes || []).map((n) => `<div class="note-pill">˚ʚ♡ɞ˚ ${n}</div>`).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      collageGrid.querySelectorAll(".collage-photo").forEach((img) => {
+        img.addEventListener("click", (e) => { spawnBurst(e.clientX, e.clientY, "♡"); openLightbox(`♡ #${img.dataset.num}`, img.getAttribute("src"), ""); });
+      });
+
+      collageGrid.querySelectorAll("[data-like]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const k = btn.dataset.like;
+          galleryMeta[k] = galleryMeta[k] || { liked: false, notes: [] };
+          galleryMeta[k].liked = !galleryMeta[k].liked;
+          saveGalleryMeta(); renderCollage();
+        });
+      });
+
+      collageGrid.querySelectorAll("[data-add-note]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const k = btn.dataset.addNote;
+          const input = collageGrid.querySelector(`[data-note-input="${k}"]`);
+          const val = (input?.value || "").trim();
+          if (!val) return;
+          galleryMeta[k] = galleryMeta[k] || { liked: false, notes: [] };
+          galleryMeta[k].notes.push(val);
+          saveGalleryMeta(); renderCollage();
+        });
+      });
+    }
+    renderCollage();
+
+    let slideIdx = 0, slidePlaying = true;
+    const slideImg = document.getElementById("slideImg");
+    const slideCaption = document.getElementById("slideCaption");
+    const slideCounter = document.getElementById("slideCounter");
+    const toggleSlideBtn = document.getElementById("toggleSlideBtn");
+
+    function renderSlide() {
+      const art = GALLERY_ART[slideIdx];
+      slideImg.src = art.src; slideImg.alt = `Gallery ${slideIdx + 1}`;
+      slideCaption.textContent = `♡ #${slideIdx + 1}`; slideCounter.textContent = `${slideIdx + 1} / ${GALLERY_ART.length}`;
+    }
+    renderSlide();
+
+    document.getElementById("prevSlideBtn").addEventListener("click", () => { slideIdx = (slideIdx - 1 + GALLERY_ART.length) % GALLERY_ART.length; renderSlide(); });
+    document.getElementById("nextSlideBtn").addEventListener("click", () => { slideIdx = (slideIdx + 1) % GALLERY_ART.length; renderSlide(); });
+    toggleSlideBtn.addEventListener("click", () => {
+      slidePlaying = !slidePlaying;
+      toggleSlideBtn.innerHTML = slidePlaying ? `<i class="bi bi-pause-fill"></i> Pausar` : `<i class="bi bi-play-fill"></i> Reproducir`;
+    });
+    document.getElementById("slideshowStage").addEventListener("click", (e) => { spawnBurst(e.clientX, e.clientY, "✦"); openLightbox(`♡ #${slideIdx + 1}`, GALLERY_ART[slideIdx].src, ""); });
+    setInterval(() => { if (!slidePlaying) return; slideIdx = (slideIdx + 1) % GALLERY_ART.length; renderSlide(); }, 3400);
+
+    document.getElementById("lock-again-btn").addEventListener("click", () => {
+      bgAudio.pause(); updatePlayIcons();
+      miniPlayerDock.classList.add("hidden");
+      passInput.value = ""; lockBadge.innerHTML = '<i class="bi bi-lock-fill"></i>';
+      lockCard.style.opacity = "1"; unlockedApp.style.display = "none"; lockScreen.style.display = "block";
+    });
+  </script>
+</body>
+</html>
